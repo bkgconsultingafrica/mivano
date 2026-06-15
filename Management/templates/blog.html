@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Our Projects{% endblock %}
+
+{% block extra_css %}
+<style>
+  .project-img-wrapper {
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 1rem 1rem 0 0;
+  }
+
+  .project-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  .project-img-wrapper:hover .project-img {
+    transform: scale(1.05);
+  }
+
+  .project-label {
+    background-color: #7b4f2d;
+    color: white;
+    padding: 0.35rem 0.75rem;
+    border-radius: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    display: inline-block;
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    z-index: 10;
+  }
+
+  .card.project-card {
+    border: 1px solid #ddd;
+    border-radius: 1rem;
+    background-color: #fff;
+    box-shadow: none;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+
+  .card.project-card:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    transform: translateY(-3px);
+  }
+
+  /* ✅ Justify the project descriptions */
+  .card-text {
+    text-align: justify;
+  }
+
+  @media (max-width: 768px) {
+    .project-img-wrapper {
+      aspect-ratio: 16 / 9;
+      border-radius: 0.75rem 0.75rem 0 0;
+    }
+
+    .card-body {
+      padding: 1rem;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+    }
+
+    .card-text {
+      font-size: 0.95rem;
+    }
+  }
+</style>
+
+{% endblock %}
+
+{% block body %}
+<main class="main">
+
+  <!-- Page Title -->
+  <div class="page-title light-background py-4 mb-3 bg-light border-bottom">
+    <div class="container d-lg-flex justify-content-between align-items-center">
+      <h1 class="mb-2 mb-lg-0">Current Focus Areas</h1>
+      <nav class="breadcrumbs">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="{% url 'index' %}">Home</a></li>
+          <li class="breadcrumb-item active">Our Projects</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Projects Section -->
+  <section id="our-projects" class="py-5 bg-light">
+    <div class="container">
+      <div class="row g-4">
+        {% for project in projects %}
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card project-card h-100 position-relative overflow-hidden">
+            <!-- Label -->
+            <span class="project-label">{{ project.category }}</span>
+
+            <!-- Image -->
+            <div class="project-img-wrapper">
+              <img src="{{ project.image.url }}" class="card-img-top project-img" alt="{{ project.title }}">
+            </div>
+
+            <!-- Body -->
+            <div class="card-body">
+              <div class="d-flex align-items-center mb-3">
+                <i class="bi {{ project.icon_class }} fs-3 {{ project.icon_color }} me-2"></i>
+                <h5 class="card-title mb-0 fw-bold">{{ project.title }}</h5>
+              </div>
+              <p class="card-text">{{ project.description }}</p>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+</main>
+{% endblock %}

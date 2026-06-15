@@ -1,0 +1,353 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block body %}
+
+  <main class="main">
+
+    <section id="hero" class="hero section dark-background">
+      <div id="hero-carousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="5000">
+    
+        {% for slide in slides %}
+        <div class="carousel-item {% if forloop.first %}active{% endif %}">
+          <img src="{{ slide.image.url }}" alt="{{ slide.title }}">
+          <div class="carousel-container">
+            <h2>{{ slide.title }}</h2>
+            <p>{{ slide.description }}</p>
+            <a href="{{ slide.button_link }}" class="btn-get-started">{{ slide.button_text }}</a>
+          </div>
+        </div>
+        {% endfor %}
+    
+        <a class="carousel-control-prev" href="#hero-carousel" role="button" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon bi bi-chevron-left" aria-hidden="true"></span>
+        </a>
+        <a class="carousel-control-next" href="#hero-carousel" role="button" data-bs-slide="next">
+          <span class="carousel-control-next-icon bi bi-chevron-right" aria-hidden="true"></span>
+        </a>
+      </div>
+    </section>
+    
+    
+
+
+
+
+
+
+
+    <!-- About Section -->
+    <section id="about" class="about section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>About</h2>
+        <p>About Us<br></p>
+      </div><!-- End Section Title -->
+
+      <div class="container">
+        
+        <div class="row gy-4">
+
+          <div class="col-lg-6 content" data-aos="fade-up" data-aos-delay="100">
+            <p style="text-align: justify;">
+              At Mivano, we are committed to building a sustainable <strong style="color:#849D81;">Africa</strong>—one partnership at a time. As a pan-African sustainability enterprise, we design and deliver <strong style="color:#849D81;">ESG-focused</strong>, <strong style="color:#849D81;">community-rooted solutions</strong> that drive meaningful change across the continent.
+            </p>
+            <p style="text-align: justify;">
+              We believe in the power of bold collaboration, leveraging technology for good, and unlocking the <strong style="color:#849D81;">triple bottom line</strong>: <strong style="color:#849D81;">People</strong>, <strong style="color:#849D81;">Planet</strong>, and <strong style="color:#849D81;">Prosperity</strong>. Working across sectors such as <strong style="color:#849D81;">clean energy</strong>, <strong style="color:#849D81;">inclusive mobility</strong>, <strong style="color:#849D81;">climate-smart agriculture</strong>, and <strong style="color:#849D81;">local capacity building</strong>, we implement scalable, last-mile solutions that uplift underserved communities and create measurable value for our partners.
+            </p>
+          </div>
+          
+          
+
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+            <p style="text-align: justify; color: black;">
+              Guided by the <strong style="color: #849D81;">United Nations Sustainable Development Goals (SDGs)</strong>, especially 
+              <strong style="color: #849D81;">Climate Action</strong> and 
+              <strong style="color: #849D81;">Affordable Clean Energy</strong>, Mivano focuses on high-impact, data-driven projects that make a real difference. Through innovative project design, ESG-aligned implementation, strategic partnerships, and robust impact reporting, we ensure every initiative delivers lasting value.
+              <br><br>
+              Mivano is more than a project implementer — we are a <strong style="color: #849D81;">bridge between communities, solutions, and funders</strong>. Together, we are shifting the narrative from aid to agency, empowering Africa's future with integrity, innovation, and vision.
+              <br><br>
+              Join us. Let's build a <strong style="color: #849D81;">brighter, more inclusive future</strong> for Africa.
+            </p>
+            <a href="{% url 'about' %}" class="read-more"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
+          </div>
+          
+
+        
+        </div>
+
+      </div>
+
+    </section><!-- /About Section -->
+
+
+
+
+
+
+    
+
+
+
+<!-- Section Title -->
+<div class="container section-title" data-aos="fade-up">
+  <h2>Services</h2>
+  <p>What We Do<br></p>
+</div><!-- End Section Title -->
+
+
+
+    <!-- Services Section -->
+<section id="services" class="services section">
+
+  <div class="container">
+
+    <div class="row gy-4">
+
+      <!-- Project Design & Coordination -->
+      <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="service-item d-flex position-relative h-100">
+          <i class="bi bi-pencil-square icon flex-shrink-0" style="font-size: 2rem; color: #849D81;"></i>
+          <div>
+            <h4 class="title"><a href="#" class="stretched-link">Project Design & Coordination</a></h4>
+            <p class="description">From idea to execution—Mivano handles on-ground stakeholder alignment, beneficiary identification, local partnerships, and documentation.</p>
+          </div>
+        </div>
+      </div><!-- End Service Item -->
+
+      <!-- ESG-Aligned Implementation -->
+      <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="service-item d-flex position-relative h-100">
+          <i class="bi bi-geo-alt icon flex-shrink-0" style="font-size: 2rem; color: #849D81;"></i>
+          <div>
+            <h4 class="title"><a href="#" class="stretched-link">ESG-Aligned Implementation</a></h4>
+            <p class="description">We deliver solutions that offer real co-benefits to communities and measurable impact to funders and stakeholders.</p>
+          </div>
+        </div>
+      </div><!-- End Service Item -->
+
+      <!-- Impact Measurement & Reporting -->
+      <div class="col-md-6" data-aos="fade-up" data-aos-delay="300">
+        <div class="service-item d-flex position-relative h-100">
+          <i class="bi bi-bar-chart-line icon flex-shrink-0" style="font-size: 2rem; color: #849D81;"></i>
+          <div>
+            <h4 class="title"><a href="#" class="stretched-link">Impact Measurement & Reporting</a></h4>
+            <p class="description">Through partnerships, we offer GRI-aligned, SDG-tagged reporting tailored for CSR leaders, donors, and ESG auditors.</p>
+          </div>
+        </div>
+      </div><!-- End Service Item -->
+
+      <!-- Matchmaking & Strategic Partnerships -->
+      <div class="col-md-6" data-aos="fade-up" data-aos-delay="400">
+        <div class="service-item d-flex position-relative h-100">
+          <i class="bi bi-people icon flex-shrink-0" style="font-size: 2rem; color: #849D81;"></i>
+          <div>
+            <h4 class="title"><a href="#" class="stretched-link">Matchmaking & Strategic Partnerships</a></h4>
+            <p class="description">We connect corporates, development partners, and tech innovators with impactful, locally-anchored projects.</p>
+          </div>
+        </div>
+      </div><!-- End Service Item -->
+
+      <!-- Revenue Sharing & Distribution Agreements -->
+      <div class="col-md-6" data-aos="fade-up" data-aos-delay="500">
+        <div class="service-item d-flex position-relative h-100">
+          <i class="bi bi-currency-exchange icon flex-shrink-0" style="font-size: 2rem; color: #849D81;"></i>
+          <div>
+            <h4 class="title"><a href="#" class="stretched-link">Revenue Sharing & Distribution Agreements</a></h4>
+            <p class="description">We help tech innovators enter underserved markets while unlocking scale, affordability, and distribution networks.</p>
+          </div>
+        </div>
+      </div><!-- End Service Item -->
+
+      <!-- Carbon Readiness & B-Corp Enablement -->
+      <div class="col-md-6" data-aos="fade-up" data-aos-delay="600">
+        <div class="service-item d-flex position-relative h-100">
+          <i class="bi bi-leaf icon flex-shrink-0" style="font-size: 2rem; color: #849D81;"></i>
+          <div>
+            <h4 class="title"><a href="#" class="stretched-link">Carbon Readiness & B-Corp Enablement</a></h4>
+            <p class="description">We provide baseline data and co-create projects that unlock carbon credits, tax incentives, and certifications like GRI, B-Corp, and Blue Company standards.</p>
+          </div>
+        </div>
+      </div><!-- End Service Item -->
+
+    </div>
+
+  </div>
+
+</section><!-- /Services Section -->
+
+
+
+
+
+
+<section id="clients" class="clients-section py-5">
+  <div class="container" data-aos="fade-up">
+
+    <!-- Scrollable Row on small screens -->
+    <div class="clients-scroll d-flex d-sm-none">
+      {% for partner in partners %}
+      <div class="client-logo mx-3 flex-shrink-0">
+        <img src="{{ partner.logo.url }}" class="img-fluid" alt="{{ partner.name }}">
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Grid layout for medium and large screens -->
+    <div class="row justify-content-center gy-4 d-none d-sm-flex">
+      {% for partner in partners %}
+      <div class="col-6 col-md-3 col-xl-2 d-flex align-items-center justify-content-center client-logo">
+        <img src="{{ partner.logo.url }}" class="img-fluid" alt="{{ partner.name }}">
+      </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .clients-section {
+    background-color: #849D81;
+  }
+
+  .client-logo img {
+    max-height: 100px;  /* Increased max height for larger logos */
+    transition: transform 0.3s ease;
+  }
+
+  .client-logo img:hover {
+    transform: scale(1.1);  /* Increased hover scaling */
+  }
+
+  .clients-scroll {
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Firefox */
+  }
+
+  .clients-scroll::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+  }
+</style>
+
+
+
+
+
+
+
+
+
+<!-- Services Section -->
+<section class="testimonial-section py-5 bg-white overflow-hidden">
+  <div class="container">
+    <div class="row align-items-center">
+
+      <!-- Section Title & Description -->
+      <div class="col-md-5 mb-4 mb-md-0" data-aos="fade-up">
+        <div class="section-heading mb-3">
+          <span class="sub-title">Clients</span>
+          <h2 class="main-title">Testimonials</h2>
+        </div>
+        <p class="text-muted">
+          At Mivano, our clients' satisfaction and well-being are our top priorities.
+          Here's what some of our valued customers have to say about their experiences with our exceptional services.
+        </p>
+      </div>
+
+      <!-- Carousel -->
+      <div class="col-md-7">
+        <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+          <div class="carousel-inner">
+
+            {% for t in testimonials %}
+            <div class="carousel-item {% if forloop.first %}active{% endif %}">
+              <div class="testimonial-card bg-light p-4 rounded-4 shadow-sm">
+                <div class="d-flex align-items-start gap-3 mb-3">
+                  <img src="{{ t.image.url }}" alt="{{ t.name }}" class="testimonial-avatar">
+                  <div>
+                    <h5 class="mb-1 fw-bold" style="color: #8B9B5C;">{{ t.name }}</h5>
+                    <small class="text-muted d-block mb-1">{{ t.role }}</small>
+                    <div class="text-warning">
+                      
+                    </div>
+                  </div>
+                </div>
+                <p class="text-muted fst-italic">
+                  <i class="bi bi-quote fs-4 text-secondary me-1"></i>
+                  {{ t.quote }}
+                  <i class="bi bi-quote fs-4 text-secondary ms-1"></i>
+                </p>
+              </div>
+            </div>
+            {% endfor %}
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Scoped Styling -->
+<style>
+.testimonial-section .testimonial-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #dee2e6;
+}
+
+.testimonial-section .testimonial-card {
+  min-height: 250px;
+}
+
+/* New Heading Styles */
+.section-heading {
+  border-top: 2px solid #8A9B4F; /* Green underline */
+  padding-top: 0.5rem;
+  display: inline-block;
+}
+
+.sub-title {
+  display: block;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  color: #999;
+  font-weight: 500;
+  margin-bottom: 0.2rem;
+  text-transform: uppercase;
+}
+
+.main-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #455A64; /* Dark blue-gray */
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .testimonial-section .testimonial-avatar {
+    width: 50px;
+    height: 50px;
+  }
+
+  .testimonial-section .testimonial-card {
+    padding: 1.5rem;
+  }
+}
+</style>
+
+
+
+
+
+
+
+
+
+  </main>
+  {% endblock %}

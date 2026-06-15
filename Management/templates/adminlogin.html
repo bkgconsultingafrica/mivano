@@ -1,0 +1,157 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login - Mivano</title>
+  <link href="{% static 'img/BADGE3.png' %}" rel="icon" />
+  <link href="{% static 'img/BADGE.png' %}" rel="apple-touch-icon" />
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-size: 50px 50px;
+      background-image: radial-gradient(circle, rgba(190, 190, 190, 0.2) 1px, transparent 1px);
+      animation: changePattern 15s infinite linear alternate;
+      background-repeat: repeat;
+    }
+
+    @keyframes changePattern {
+      0% {
+        background-image: radial-gradient(circle, rgba(190, 190, 190, 0.2) 1px, transparent 1px);
+      }
+      33% {
+        background-image: radial-gradient(circle, rgba(168, 168, 255, 0.2) 1px, transparent 1px);
+      }
+      66% {
+        background-image: radial-gradient(circle, rgba(160, 255, 168, 0.2) 1px, transparent 1px);
+      }
+      100% {
+        background-image: radial-gradient(circle, rgba(255, 192, 203, 0.2) 1px, transparent 1px);
+      }
+    }
+
+    .login-container {
+      background-color: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 40px 30px;
+      border: 2px solid rgba(0, 0, 0, 0.2); /* Faded black */
+      border-radius: 20px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .logo img {
+      width: 80px;
+      margin-bottom: 15px;
+    }
+
+    .school-name {
+      font-size: 22px;
+      font-weight: 600;
+      color: #1c6b7f;
+      margin-bottom: 30px;
+    }
+
+    .input-group {
+      border: 2px solid #ced4da;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .input-group-text {
+      background-color: transparent;
+      border: none;
+    }
+
+    .form-control {
+      border: none;
+      border-left: 1px solid #ced4da;
+      border-radius: 0;
+    }
+
+    .input-group:focus-within {
+      box-shadow: 0 0 0 3px rgba(21, 106, 39, 0.2);
+    }
+
+    .btn-primary {
+      background-color: #156a27;
+      border: none;
+      padding: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 10px;
+      width: 100%;
+      transition: background-color 0.3s;
+    }
+
+    .btn-primary:hover {
+      background-color: #125822;
+    }
+
+    .login-footer {
+      margin-top: 25px;
+      font-size: 14px;
+      text-align: center;
+      color: #6c757d;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 20px 10px;
+      }
+
+      .login-container {
+        margin-top: 60px;
+        padding: 30px 20px;
+        border-radius: 16px;
+        height: auto;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container text-center">
+    <div class="logo">
+      <img src="{% static 'img/mivanologo.png' %}" alt="School Logo" />
+    </div>
+    <!-- <div class="school-name">Mivano</div> -->
+    <form method="post">
+      {% csrf_token %}
+      <div class="input-group">
+        <div class="input-group-prepend">
+          <span class="input-group-text"><i class="fas fa-user"></i></span>
+        </div>
+        <input type="text" name="username" class="form-control" placeholder="Username" required />
+      </div>
+      <div class="input-group">
+        <div class="input-group-prepend">
+          <span class="input-group-text"><i class="fas fa-lock"></i></span>
+        </div>
+        <input type="password" name="password" class="form-control" placeholder="Password" required />
+      </div>
+      <button type="submit" class="btn btn-primary">Login</button>
+    </form>
+    <div class="login-footer">
+      <p>&copy; <script>document.write(new Date().getFullYear());</script> Mivano</p>
+    </div>
+  </div>
+</body>
+</html>

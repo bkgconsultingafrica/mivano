@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body %}
+<main class="main">
+  <!-- Page Title -->
+  <div class="page-title light-background">
+    <div class="d-lg-flex justify-content-between align-items-center px-4 px-lg-5">
+      <h1 class="mb-2 mb-lg-0">Contact</h1>
+      <nav class="breadcrumbs">
+        <ol>
+          <li><a href="{% url 'index' %}">Home</a></li>
+          <li class="current">Contact</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact section py-5">
+    <div class="d-flex justify-content-center px-3 px-md-4" data-aos="fade-up">
+      <div class="w-100" style="max-width: 800px;">
+        <form id="contactForm" action="{% url 'contact_form_submission' %}" method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+          <div class="row gy-4">
+
+            <div class="col-md-6">
+              <input type="text" name="name" class="form-control" placeholder="Full Name" required>
+            </div>
+
+            <div class="col-md-6">
+              <input type="email" name="email" class="form-control" placeholder="Email Address" required>
+            </div>
+
+            <div class="col-md-6">
+              <input type="text" name="organization" class="form-control" placeholder="Organization Name (if any)">
+            </div>
+
+            <div class="col-md-6">
+              <input type="text" name="phone" class="form-control" placeholder="Phone Number (optional)">
+            </div>
+
+            <div class="col-md-6">
+              <input type="text" name="location" class="form-control" placeholder="Country / Location" required>
+            </div>
+
+            <div class="col-md-6">
+              <select name="reason" class="form-select" required>
+                <option value="">Reason for Contact</option>
+                <option>Apply to Partner</option>
+                <option>Join a Pilot Project</option>
+                <option>General Inquiry</option>
+                <option>Strategic Collaboration</option>
+                <option>Funding Opportunity</option>
+                <option>Tech Solution Provider</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <input type="text" name="title" class="form-control" placeholder="Your Role or Title(optional)">
+            </div>
+
+            <div class="col-md-6">
+              <select name="interest" class="form-select" required>
+                <option value="">Area of Interest</option>
+                <option>Clean Energy</option>
+                <option>Inclusive Mobility</option>
+                <option>Climate-Smart Agriculture</option>
+                <option>Solarization</option>
+                <option>Cold Storage</option>
+                <option>Carbon Readiness</option>
+                <option>Impact Reporting</option>
+                <option>Digital/Blockchain Tools</option>
+              </select>
+            </div>
+
+            <div class="col-12">
+              <textarea class="form-control" name="message" rows="6" placeholder="Tell us more about your idea, project, or partnership proposal..." required></textarea>
+            </div>
+
+            <div class="col-12">
+              <input type="file" name="attachment" class="form-control" accept=".pdf,.doc,.docx">
+              <small class="text-muted">Attach proposal or pitch deck (optional)</small>
+            </div>
+
+            <div class="col-12">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="consent" id="consent" required>
+                <label class="form-check-label" for="consent">
+                  I agree to be contacted and consent to data use as per the privacy policy.
+                </label>
+              </div>
+            </div>
+
+            <div class="col-12 text-center">
+              <div class="loading d-none">Sending...</div>
+              <div class="error-message text-danger d-none"></div>
+              <div class="sent-message text-success d-none">Your message has been sent. Thank you!</div>
+              <button type="submit" class="btn px-5 py-2 mt-2" style="background-color: #8B9B5C; border: none; color: #fff;">
+                Submit
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- AJAX Script for handling submission -->
+<script>
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const form = e.target;
+    const formData = new FormData(form);
+
+    const csrftoken = document.querySelector('[name=csrfmiddlewaretoken]')?.value;
+    if (csrftoken) {
+        formData.append('csrfmiddlewaretoken', csrftoken);
+    }
+
+    document.querySelector('.loading').classList.remove('d-none');
+    document.querySelector('.error-message').classList.add('d-none');
+    document.querySelector('.sent-message').classList.add('d-none');
+
+    fetch(form.action, {
+        method: 'POST',
+        body: formData,
+    })
+    .then(response => response.json())
+    .then(data => {
+        document.querySelector('.loading').classList.add('d-none');
+        if (data.success) {
+            document.querySelector('.sent-message').classList.remove('d-none');
+            form.reset();
+        } else {
+            document.querySelector('.error-message').textContent = "Something went wrong.";
+            document.querySelector('.error-message').classList.remove('d-none');
+        }
+    })
+    .catch(() => {
+        document.querySelector('.loading').classList.add('d-none');
+        document.querySelector('.error-message').textContent = "Submission failed. Try again.";
+        document.querySelector('.error-message').classList.remove('d-none');
+    });
+});
+</script>
+{% endblock %}

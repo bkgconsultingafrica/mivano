@@ -1,0 +1,333 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block body %}
+
+
+  <main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title light-background">
+      <div class="container d-lg-flex justify-content-between align-items-center">
+        <h1 class="mb-2 mb-lg-0">About</h1>
+        <nav class="breadcrumbs">
+          <ol>
+            <li><a href="{% url 'index' %}" class="{% if request.path == '/' %}active{% endif %}">Home</a></li>
+            <li class="current">About</li>
+          </ol>
+        </nav>
+      </div>
+    </div><!-- End Page Title -->
+
+
+
+
+
+
+<!-- About 2 Section -->
+<section id="about-2" class="about-2 section">
+
+  <div class="container" data-aos="fade-up">
+
+    <div class="row g-4 g-lg-5" data-aos="fade-up" data-aos-delay="200">
+
+      <!-- Left Column with Two Stacked Images -->
+      <div class="col-lg-5 d-flex flex-column gap-4">
+        <div class="about-img">
+          <img src="{% static 'img/climate3.jpg' %}" class="img-fluid rounded shadow-sm" alt="Climate Smart">
+        </div>
+        <div class="about-img">
+          <!-- <img src="{% static 'img/climate2.JPG' %}" class="img-fluid rounded shadow-sm" alt="Additional ESG Impact"> -->
+        </div>
+      </div>
+
+      <!-- Right Column Content -->
+      <div class="col-lg-7">
+        <h3 class="pt-0 pt-lg-5">Driving Inclusive Impact Across Africa Through ESG-Focused Innovation</h3>
+
+        <!-- Tabs -->
+        <ul class="nav nav-pills mb-3">
+          <li><a class="nav-link active" data-bs-toggle="pill" href="#about-2-tab1">What We Do</a></li>
+          <li><a class="nav-link" data-bs-toggle="pill" href="#about-2-tab2">Our Approach</a></li>
+          <li><a class="nav-link" data-bs-toggle="pill" href="#about-2-tab3">Why It Matters</a></li>
+        </ul>
+        <!-- End Tabs -->
+
+        <!-- Tab Content -->
+        <div class="tab-content">
+
+          <!-- Tab 1 -->
+          <div class="tab-pane fade show active" id="about-2-tab1">
+            <p class="fst-italic">At Mivano, we design and deliver ESG-aligned, last-mile solutions that uplift underserved communities and unlock climate-smart development opportunities across Africa.</p>
+
+            <div class="d-flex align-items-center mt-4">
+              <i class="bi bi-check2"></i>
+              <h4>Project Design & Coordination</h4>
+            </div>
+            <p>From concept to implementation, we build partnerships with communities, NGOs, and tech innovators to ensure inclusive, scalable delivery.</p>
+
+            <div class="d-flex align-items-center mt-4">
+              <i class="bi bi-check2"></i>
+              <h4>ESG-Aligned Implementation</h4>
+            </div>
+            <p>We prioritize measurable impact through clean energy, inclusive mobility, climate resilience, and data-backed sustainability models.</p>
+
+            <div class="d-flex align-items-center mt-4">
+              <i class="bi bi-check2"></i>
+              <h4>Impact Measurement & Reporting</h4>
+            </div>
+            <p>We provide transparent, SDG-tagged reports aligned with GRI, B-Corp, and other global standards for donors, corporates, and auditors.</p>
+          </div>
+
+          
+
+          <!-- Tab 2 -->
+          <div class="tab-pane fade" id="about-2-tab2">
+            <p class="fst-italic">Rooted in communities and powered by tech, our approach ensures trust, transparency, and long-term sustainability.</p>
+
+            <div class="d-flex align-items-center mt-4">
+              <i class="bi bi-check2"></i>
+              <h4>Community-Led Partnerships</h4>
+            </div>
+            <p>We collaborate with local leaders, youth groups, and grassroots networks to co-create resilient solutions and enable local ownership.</p>
+
+            <div class="d-flex align-items-center mt-4">
+              <i class="bi bi-check2"></i>
+              <h4>Tech for Good</h4>
+            </div>
+            <p>The Mivano Platform combines AI and blockchain to verify impact, track ESG performance, and deliver real-time accountability.</p>
+
+            <div class="d-flex align-items-center mt-4">
+              <i class="bi bi-check2"></i>
+              <h4>Data-Driven Development</h4>
+            </div>
+            <p>We embed continuous feedback and impact loops into every project, enhancing scale, learning, and strategic alignment with funders.</p>
+          </div>
+
+          <!-- Tab 3 -->
+          <div class="tab-pane fade" id="about-2-tab3">
+            <p class="fst-italic">Africa stands at the crossroads of climate risk and economic opportunity. Mivano turns that challenge into community-powered change.</p>
+
+            <div class="d-flex align-items-center mt-4">
+              <i class="bi bi-check2"></i>
+              <h4>The Time is Now</h4>
+            </div>
+            <p>Communities are ready. Proven solutions exist. But what's missing is trust, coordination, and credible implementation partners—we fill that gap.</p>
+
+            <div class="d-flex align-items-center mt-4">
+              <i class="bi bi-check2"></i>
+              <h4>Unlocking Triple Bottom Line</h4>
+            </div>
+            <p>We bridge the divide between funding and fieldwork—advancing people, planet, and prosperity together through inclusive development.</p>
+
+            <div class="d-flex align-items-center mt-4">
+              <i class="bi bi-check2"></i>
+              <h4>From Aid to Agency</h4>
+            </div>
+            <p>We shift the model from charity to co-creation—empowering communities with tools, technology, and trust to drive their own future.</p>
+          </div>
+
+        </div>
+        <!-- End Tab Content -->
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+          
+
+
+
+
+  <!-- Who we work with stakeholders -->
+
+    <section id="who-we-work-with" class="py-5 bg-white text-dark">
+      <div class="container">
+        <div class="row">
+
+
+  <style>
+    .section-heading {
+      margin-bottom: 2rem;
+    }
+  
+    .section-heading h2 {
+      margin: 0;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #222;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 0.5rem;
+    }
+  
+    .partner-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      padding: 1rem;
+      border-radius: 12px;
+      background-color: #fff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+  
+    .partner-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    }
+  
+    .number-box {
+      background: linear-gradient(135deg, #8B9B5C, #8B9B5C);
+      color: white;
+      font-weight: bold;
+      font-size: 1rem;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      position: relative;
+      flex-shrink: 0;
+    }
+  
+    .number-box .paperclip {
+      position: absolute;
+      top: -10px;
+      right: -8px;
+      font-size: 1.2rem;
+      transform: rotate(25deg);
+      color: #333;
+    }
+  
+    .partner-content h5 {
+      margin: 0 0 0.3rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #333;
+    }
+  
+    .partner-content p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: #555;
+    }
+  
+    @media (max-width: 768px) {
+      .partner-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+  
+      .section-heading h2 {
+        font-size: 1.5rem;
+      }
+  
+      .number-box {
+        width: 45px;
+        height: 45px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+  
+
+  <!-- your_template.html -->
+<div class="col-lg-8">
+  <div class="section-heading">
+    <h2>Who We Work With</h2>
+  </div>
+
+  <p class="mb-4">
+    At Mivano, we drive inclusive development and measurable impact by collaborating with a wide range of partners committed to ESG, clean tech, and Africa Rising. Our work connects visionary stakeholders with community-rooted, scalable projects that deliver on the Triple Bottom Line: People, Planet, and Prosperity.
+  </p>
+
+  {% for stakeholder in stakeholders %}
+  <div class="partner-item">
+    <div class="number-box">
+      <span class="number">{{ stakeholder.number }}</span>
+      <span class="paperclip">📎</span>
+    </div>
+    <div class="partner-content">
+      <h5>{{ stakeholder.title }}</h5>
+      <p>{{ stakeholder.description }}</p>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+  
+
+
+
+
+
+
+          <!-- Side Panel -->
+          <div class="col-lg-4 mt-5 mt-lg-0">
+            <div class="bg-light p-4 shadow-sm rounded-4">
+              <h4 class="fw-bold mb-3">Partner With Us</h4>
+              <p>If you're looking to collaborate on impactful clean energy, agriculture, or climate resilience initiatives, let's connect.</p>
+              <a href="{% url 'contact' %}" class="btn w-100 mt-3" style="background-color: #8B9B5C; border: none; color: #000;">Get in Touch</a>
+
+            </div>
+    
+            <div class="mt-5">
+              <h5 class="fw-bold mb-3">Related Pages</h5>
+              <ul class="list-unstyled">
+                <li><a href="{% url 'our_projects' %}" class="text-decoration-none" style="color: #8B9B5C;">Our Projects</a></li>
+                <li><a href="{% url 'about' %}" class="text-decoration-none" style="color: #8B9B5C;">About Us</a></li>
+                <li><a href="{% url 'contact' %}" class="text-decoration-none" style="color: #8B9B5C;">Work With Us</a></li>
+                <li><a href="{% url 'contact' %}" class="text-decoration-none" style="color: #8B9B5C;">Contact</a></li>
+              </ul>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <style>
+      #who-we-work-with {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.7;
+      }
+    
+      #who-we-work-with h2 {
+        font-size: 2rem;
+        color: #1c1c1c;
+      }
+    
+      #who-we-work-with h5 {
+        color: #2d2d2d;
+      }
+    
+      #who-we-work-with a.btn {
+        font-weight: 600;
+      }
+    
+      #who-we-work-with ul li {
+        margin-bottom: 10px;
+      }
+    
+      #who-we-work-with ul li a:hover {
+        text-decoration: underline;
+      }
+    
+      @media (max-width: 768px) {
+        #who-we-work-with .row {
+          flex-direction: column;
+        }
+      }
+    </style>
+    
+
+
+
+
+
+  </main>
+
+  {% endblock %}
